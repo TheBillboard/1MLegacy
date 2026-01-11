@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1M LEGACY | Official Digital Billboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto:wght@400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <h1>1M LEGACY</h1>
+    <div class="social-links">
+        <a href="https://facebook.com/yourpage" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://t.me/yourchannel" target="_blank"><i class="fab fa-telegram"></i></a>
+        <a href="https://wa.me/8801576940717" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <div class="live-tracker">
+        <div class="counter-box"><span>1,000,000</span><label>Total Pixels</label></div>
+        <div class="counter-box"><span id="sold-count">0</span><label>Sold</label></div>
+    </div>
+    <button class="btn-buy" onclick="showInfo()">HOW TO JOIN?</button>
+</header>
+
+<div id="viewport">
+    <div id="grid-container"></div>
+</div>
+
+<a href="https://wa.me/8801576940717" class="floating-wa" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<div class="overlay" id="overlay" onclick="closeModals()"></div>
+
+<div id="selectionModal" class="modal">
+    <h2 style="color:var(--primary); margin-top:0; text-align:center;">RESERVE SLOT</h2>
+    <p id="spotIDDisplay" style="text-align:center; background:#222; padding:5px; border-radius:5px;"></p>
+    <input type="text" id="custLink" placeholder="Target Website URL">
+    <input type="text" id="custLogo" placeholder="Logo Image URL">
+    <div class="payment-info">
+        <strong>PAYMENT:</strong> 10 USDT (TRC20)<br>
+        <code>TTapBkTqrDnzHbWzek6wSBUTcJKFmR8Ws6</code>
+    </div>
+    <button class="btn-buy" style="width:100%" onclick="submitRequest()">CONFIRM & PAY</button>
+</div>
+
+<footer>&copy; 2026 1M LEGACY - The Biggest Digital Billboard.</footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

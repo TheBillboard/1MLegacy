@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin | 1M LEGACY</title>
+    <style>
+        body { background: #000; color: #00ffcc; font-family: sans-serif; padding: 40px; }
+        .card { background: #111; border: 1px solid #333; padding: 20px; margin-bottom: 15px; border-radius: 8px; }
+        .btn { padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; font-weight: bold; }
+        .approve { background: #28a745; color: white; margin-right: 10px; }
+        .reject { background: #dc3545; color: white; }
+        input { padding: 12px; margin-bottom: 10px; width: 250px; background: #111; border: 1px solid #333; color: white; }
+    </style>
+</head>
+<body>
+    <div id="login" style="text-align:center; margin-top:100px;">
+        <h2>Admin Access</h2>
+        <input type="password" id="pass" placeholder="Enter Password"><br>
+        <button class="btn approve" onclick="login()">Login</button>
+    </div>
+
+    <div id="content" style="display:none;">
+        <h1>Pending Approvals</h1>
+        <div id="list">Loading...</div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBrHk4qr4_zqvzAv6VLoSZbvuaU9XaQtdE",
+            authDomain: "coffee-spark-ai-barista-79422.firebaseapp.com",
+            databaseURL: "https://coffee-spark-ai-barista-79422-default-rtdb.firebaseio.com",
+            projectId: "coffee-spark-ai-barista-79422"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        function login() {
+            if(document.getElementById('pass').value === "KAWSARahmed22@@") {
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('content').style.display = 'block';
+                load();
+            } else { alert("Wrong Password!"); }
+        }
+
+        function load() {
+            db.ref('pixels').on('value', snap => {
+                const list = document.getElementById('list');
+                list.innerHTML = '';
+                snap.forEach(child => {
+                    const data = child.val();
+                    if(data.status === 'pending') {
+                        list.innerHTML += `<div class="card">
+                            <strong>Spot: ${child.key}</strong><br>
+                            Link: ${data.link}<br>
+                            Logo: <a href="${data.logo}" target="_blank" style="color:white">View Logo</a><br><br>
+                            <button class="btn approve" onclick="update('${child.key}', 'approved')">Approve</button>
+                            <button class="btn reject" onclick="update('${child.key}', 'rejected')">Reject</button>
+                        </div>`;
+                    }
+                });
+            });
+        }
+        function update(id, status) { db.ref('pixels/' + id).update({ status: status }); }
+    </script>
+</body>
+</html>
